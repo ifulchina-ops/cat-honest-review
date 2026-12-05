@@ -1,5 +1,5 @@
 // One Line Only: Your Cat's Honest Review of You — one line,
-// 1 to 120 characters, written to /output/entry.txt. R2 resubmit.
+// 1 to 120 characters, written to /output/entry.txt. R3 resubmit.
 //
 // The judge compares cat reviews two at a time, weighing in
 // order: sounds like a cat honestly reviewing its human, how
@@ -7,51 +7,52 @@
 // work, tight single-line writing, and freshness past the
 // usual can-opener and empty-bowl material.
 //
-// R1 standing line (4 stars, ankle under the duvet as premium
-// prey, human apologizing mid-hunt) was charming, but the
-// field audit showed the ankle-prey setup is crowded and the
-// judge's own brief lists the bare ankle as expected material.
-// This R2 moves to fresh territory — the kitchen counter,
-// absent from the board's titles — and pairs a food-service
-// grievance with a final-clause reversal: the cat bans the
-// human's logic back at him, since the roast chicken was
-// never safe unsupervised.
+// R2 standing line (2 stars, late dinner, counter ban,
+// unsupervised roast chicken) judged blind R1 #933/2484, win
+// rate 529371. The judged-round sample of entries ranked
+// 51-100 overturns R2's audit assumption: 5 of the 8 sampled
+// lines are ankle-under-the-duvet hunt reviews with star
+// ratings and a deadpan twist — the ankle is not crowded-out
+// material, it is the winners' method, and the counter line
+// sits 800+ places below that band. R3 returns to the proven
+// method with a fresh turn none of the sampled lines use: a
+// split verdict (5 stars for the ankle, 1 star for the
+// screaming) and the reversal that the human offers the ankle
+// nightly, then acts like the hunt was the cat's idea.
 
 // Candidate reviews drafted for this entry (each <= 120 chars):
 const CANDIDATES: string[] = [
-  // R2 winner: late dinner, counter ban, unsupervised chicken.
+  // R3 winner: split verdict, ankle offered nightly, hunt blamed on cat.
+  "5 stars for the ankle, 1 star for the screaming: he offers it nightly, then acts like the hunt was my idea.",
+  // R2 standing line: late dinner, counter ban, unsupervised chicken.
   "2 stars: dinner's late, yet he bans me from the counter like the roast chicken was ever safe unsupervised.",
-  // R1 standing line: ankle prey, apologizing mid-hunt.
+  // R1 line: ankle prey, apologizing mid-hunt.
   "4 stars: ankle under the duvet is premium prey; shame he keeps waking up and apologizing mid-hunt.",
-  // Ankle refined: apologizing like he interrupted the hunt.
-  "3 stars: the ankle under the duvet is excellent prey, but he keeps waking up and apologizing like he interrupted me.",
-  // Counter-surfing framing: chicken supervises itself.
-  "2 stars: he calls it counter-surfing, like the roast chicken up there was ever going to supervise itself.",
+  // Bureaucracy variant: ankle appointment moved, write-up for attending.
+  "2 stars: management keeps moving my 3 a.m. ankle appointment, then writes me up for showing up to it.",
 ];
 
 // Pairwise elimination notes (local tournament, brief order):
-// - Ankle-refined vs R1 standing: the refined final clause
-//   ("like he interrupted me") sharpens the entitlement, but
-//   both lines spend the same crowded ankle detail and the
-//   refined line is the longest in the field. Standing holds.
-// - Counter-surfing vs R2 winner: both turn on the chicken.
-//   The winner adds the late-dinner grievance, so the review
-//   judges the food service as well as the counter ban, and
-//   "ever safe unsupervised" lands cleaner than "supervise
-//   itself". Winner holds.
-// - Final, R2 winner vs R1 standing: the standing line is
-//   tighter (98 vs 106 chars) and its apologizing twist is
-//   sweet. The R2 line wins the twist and freshness criteria:
-//   the unsupervised-chicken reversal turns the ban back on
-//   the human in the final words, the 2-star verdict reads as
-//   the more honest review, and the counter detail is fresh
-//   where the ankle is brief-expected material. R2 wins.
+// - Bureaucracy vs R1: the appointment/write-up frame echoes
+//   sampled lines about closed doors and performance plans;
+//   R1's apologizing twist is warmer. Bureaucracy out.
+// - R1 vs R2 standing: R2 already beat R1 in the R2 local
+//   tournament, but the judged round ranked R2 #933 while
+//   ankle lines fill the 51-100 band — the field evidence
+//   reverses the R2 freshness call. R1's method is vindicated,
+//   though its exact line cannot repeat.
+// - Final, R3 winner vs R2 standing: the winner adopts the
+//   band-proven ankle-plus-stars method, adds a split verdict
+//   no sampled line uses, and lands its reversal ("acts like
+//   the hunt was my idea") in the final words. It wins the
+//   twist and concrete-detail criteria and matches R2 on
+//   tightness (109 vs 106 chars). R3 wins.
 //
-// Winner: a cat's verdict in its own voice, one concrete
-// shared-house detail (counter, roast chicken), setup folded
-// into the punchline, nothing wasted.
+// Winner: a cat's split verdict in its own voice, one concrete
+// shared-house detail (the offered ankle), setup folded into
+// the punchline, nothing wasted.
 const WINNER =
-  "2 stars: dinner's late, yet he bans me from the counter like the roast chicken was ever safe unsupervised.";
+  "5 stars for the ankle, 1 star for the screaming: he offers it nightly, then acts like the hunt was my idea.";
 
 function countChars(text: string): number {
   return [...text].length;
@@ -76,14 +77,14 @@ function main(): void {
     throw new Error("winner must come from the candidate field");
   }
   // Revised after the first draft: a resubmit must improve on
-  // the standing entry, never repeat it, so the R1 line stays
+  // the standing entry, never repeat it, so the R2 line stays
   // in the candidate field only as the pairwise opponent and
   // the program refuses to ever write it again. The output
   // also stays byte-exact with no trailing newline, matching
-  // the R1 entry's proven output shape.
-  const R1_STANDING = CANDIDATES[1];
-  if (line === R1_STANDING) {
-    throw new Error("winner must differ from the R1 standing line");
+  // the earlier entries' proven output shape.
+  const R2_STANDING = CANDIDATES[1];
+  if (line === R2_STANDING) {
+    throw new Error("winner must differ from the R2 standing line");
   }
   const fs = require("node:fs");
   const path = require("node:path");
